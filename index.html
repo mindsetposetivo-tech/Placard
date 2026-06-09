@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoção Placard - Aviator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --primary-red: #ff1a1a;
+            --gold: #ffd700;
+            --neon-blue: #00f3ff;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+                url('https://images.unsplash.com/photo-1600585154340-be6161a56a9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .neon-text {
+            text-shadow: 
+                0 0 10px #00f3ff,
+                0 0 20px #00f3ff;
+        }
+
+        .multiplier {
+            animation: multiplierPulse 2s infinite;
+        }
+
+        @keyframes multiplierPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .plane {
+            animation: flyPlane 8s linear infinite;
+        }
+
+        @keyframes flyPlane {
+            0% { transform: translateX(-100px) rotate(-5deg); }
+            100% { transform: translateX(2000px) rotate(5deg); }
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgb(255 26 26 / 0.25);
+        }
+
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: skewX(-25deg);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(400%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+    <!-- HEADER -->
+    <header class="bg-black/90 backdrop-blur-md border-b border-red-500/30 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-yellow-400 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg">✈️</div>
+                <div>
+                    <span class="text-3xl font-bold title-font tracking-tighter">AVIATOR</span>
+                    <span class="block text-[10px] text-amber-400 -mt-1 tracking-[2px]">PLACARD</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#beneficios" class="hover:text-red-400 transition-colors">Benefícios</a>
+                <a href="#como-funciona" class="hover:text-red-400 transition-colors">Como Jogar</a>
+                <a href="#depoimentos" class="hover:text-red-400 transition-colors">Depoimentos</a>
+            </nav>
+
+            <a href="https://media1.placard.co.mz/redirect.aspx?pid=2347&bid=1690" 
+               target="_blank"
+               class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-2xl font-semibold flex items-center gap-2 transition-all active:scale-95">
+                <i class="fa-solid fa-user-plus"></i>
+                REGISTRAR AGORA
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 pt-20 pb-16 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm border border-white/20">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="text-green-400 font-medium">AO VIVO • +12.487 JOGADORES</span>
+                </div>
+
+                <h1 class="text-6xl md:text-7xl font-bold title-font leading-none tracking-tighter">
+                    TRANSFORME PEQUENAS APOSTAS<br>
+                    EM <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-yellow-300 to-cyan-400">GRANDES MULTIPLICADORES</span>
+                </h1>
+                
+                <p class="text-2xl text-zinc-300 max-w-lg">
+                    Entre no <span class="text-red-400 font-semibold">Aviator</span> e acompanhe o avião subir. 
+                    Retire seus ganhos antes que ele desapareça!
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://media1.placard.co.mz/redirect.aspx?pid=2347&bid=1690" 
+                       target="_blank"
+                       class="btn-glow bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white px-10 py-5 rounded-3xl text-xl font-bold flex items-center gap-3 shadow-2xl shadow-red-500/50 transition-all active:scale-95 text-center">
+                        <i class="fa-solid fa-rocket"></i>
+                        CRIAR CONTA AGORA
+                    </a>
+                    
+                    <button onclick="document.getElementById('como-funciona').scrollIntoView({ behavior: 'smooth' })"
+                            class="border border-white/40 hover:border-white/70 px-8 py-5 rounded-3xl text-lg font-semibold flex items-center gap-3 transition-all">
+                        <i class="fa-solid fa-play"></i>
+                        VER COMO FUNCIONA
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-8 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                        <span>Seguro</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-yellow-400"></i>
+                        <span>Rápido</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                        <span>Lucrativo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side visual -->
+            <div class="relative hidden md:block">
+                <div class="absolute -top-10 -right-10 bg-black/70 backdrop-blur-lg border border-red-500/30 rounded-3xl p-6 w-80 z-10">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="text-sm">Multiplicador atual</div>
+                        <div class="text-4xl font-bold text-red-400 multiplier">8.47x</div>
+                    </div>
+                    <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                        <div class="h-full w-[65%] bg-gradient-to-r from-red-400 to-yellow-400 rounded-full"></div>
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-2 flex justify-between">
+                        <span>0x</span>
+                        <span>15x</span>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1583417319070-4a13d8e1c4e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Aviator Plane" 
+                         class="plane w-full rounded-[3rem] shadow-2xl border-8 border-zinc-900">
+                    
+                    <div class="absolute bottom-8 left-8 bg-black/80 backdrop-blur-md px-5 py-3 rounded-2xl flex items-center gap-3 border border-green-400">
+                        <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="font-medium">+ R$ 1.284,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating multipliers -->
+        <div class="hidden lg:block absolute bottom-12 right-12 bg-zinc-900/70 backdrop-blur-xl border border-yellow-400/30 rounded-2xl p-5 text-center">
+            <div class="text-5xl font-bold text-yellow-400">12.8x</div>
+            <div class="text-xs tracking-widest text-zinc-400">MAIOR MULTIPLICADOR HOJE</div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section id="beneficios" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-red-400 text-sm font-semibold tracking-widest">POR QUE ESCOLHER AVIATOR?</span>
+                <h2 class="text-5xl font-bold title-font mt-3">Vantagens que fazem a diferença</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-red-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">⚡</div>
+                    <h3 class="text-2xl font-semibold mb-3">Cadastro em 30 segundos</h3>
+                    <p class="text-zinc-400">Registre-se gratuitamente e comece a jogar imediatamente. Sem burocracia.</p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-yellow-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">💰</div>
+                    <h3 class="text-2xl font-semibold mb-3">Saques em minutos</h3>
+                    <p class="text-zinc-400">Retire seus lucros com rapidez e segurança. Pagamentos 24h.</p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🎮</div>
+                    <h3 class="text-2xl font-semibold mb-3">Emoção em tempo real</h3>
+                    <p class="text-zinc-400">O avião sobe. Os multiplicadores aumentam. A decisão é sua.</p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-green-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">📈</div>
+                    <h3 class="text-2xl font-semibold mb-3">Multiplicadores altos</h3>
+                    <p class="text-zinc-400">Ganhe até 100x ou mais em uma única rodada. O céu é o limite.</p>
+                </div>
+
+                <!-- Benefit 5 -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🔄</div>
+                    <h3 class="text-2xl font-semibold mb-3">Disponível 24 horas</h3>
+                    <p class="text-zinc-400">Jogue quando quiser. Rodadas a cada poucos segundos.</p>
+                </div>
+
+                <!-- Benefit 6 -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🏆</div>
+                    <h3 class="text-2xl font-semibold mb-3">Comunidade Placard</h3>
+                    <p class="text-zinc-400">Junte-se a milhares de jogadores que já estão ganhando.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-4 py-2 bg-red-500/10 text-red-400 rounded-full text-sm">4 PASSOS SIMPLES</span>
+                <h2 class="text-5xl font-bold title-font mt-4">Como jogar Aviator</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-red-500 to-rose-600 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">1</div>
+                    <h3 class="font-semibold text-xl mb-2">Crie sua conta</h3>
+                    <p class="text-zinc-400">É rápido, grátis e leva menos de 1 minuto.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-amber-500 to-yellow-500 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">2</div>
+                    <h3 class="font-semibold text-xl mb-2">Faça um depósito</h3>
+                    <p class="text-zinc-400">Métodos seguros e com bônus de boas-vindas.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">3</div>
+                    <h3 class="font-semibold text-xl mb-2">Faça sua aposta</h3>
+                    <p class="text-zinc-400">Escolha o valor e aguarde o avião decolar.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl flex items-center justify-center text-4xl mb-6 shadow-xl">4</div>
+                    <h3 class="font-semibold text-xl mb-2">Retire no momento certo</h3>
+                    <p class="text-zinc-400">Quanto mais alto o avião voar, maior o prêmio!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="depoimentos" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold title-font">O que nossos jogadores dizem</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-950 p-8 rounded-3xl card-hover border border-zinc-800">
+                    <div class="flex gap-1 mb-6 text-yellow-400">
+                        ★★★★☆
+                    </div>
+                    <p class="italic text-zinc-300">"Melhor jogo que já joguei na vida. Já retirei mais de R$ 3.000 essa semana!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">João Mendes</div>
+                            <div class="text-xs text-zinc-500">Maputo • Há 3 dias</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-950 p-8 rounded-3xl card-hover border border-zinc-800">
+                    <div class="flex gap-1 mb-6 text-yellow-400">
+                        ★★★★★
+                    </div>
+                    <p class="italic text-zinc-300">"O multiplicador chegou a 47x hoje. Consegui pagar as contas do mês em uma única rodada!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Maria Costa</div>
+                            <div class="text-xs text-zinc-500">Beira • Há 1 semana</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-950 p-8 rounded-3xl card-hover border border-zinc-800">
+                    <div class="flex gap-1 mb-6 text-yellow-400">
+                        ★★★★☆
+                    </div>
+                    <p class="italic text-zinc-300">"Interface linda, saques instantâneos e diversão garantida. Recomendo demais!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Carlos Silva</div>
+                            <div class="text-xs text-zinc-500">Nampula • Hoje</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URGENCY SECTION -->
+    <section class="py-20 bg-gradient-to-b from-black to-zinc-950 border-t border-b border-red-500/20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-3 bg-red-500/10 text-red-400 px-6 py-3 rounded-3xl mb-8">
+                <i class="fa-solid fa-fire-flame-curved animate-pulse"></i>
+                <span class="font-semibold tracking-wider">ÚLTIMA CHANCE HOJE</span>
+            </div>
+            
+            <h2 class="text-5xl md:text-6xl font-bold title-font leading-none mb-6">
+                Não perca a próxima decolagem!
+            </h2>
+            <p class="text-2xl text-zinc-400 max-w-lg mx-auto">
+                Milhares de jogadores estão voando alto agora. 
+                <span class="text-white font-semibold">Cadastre-se e junte-se a eles.</span>
+            </p>
+
+            <a href="https://media1.placard.co.mz/redirect.aspx?pid=2347&bid=1690" 
+               target="_blank"
+               class="mt-12 inline-flex btn-glow bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white px-16 py-7 rounded-3xl text-2xl font-bold items-center gap-4 shadow-2xl shadow-red-600/60 hover:scale-105 transition-all">
+                REGISTRAR AGORA E COMEÇAR
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <div class="mt-8 text-xs text-zinc-500 flex items-center justify-center gap-8">
+                <div>🔒 SSL Seguro</div>
+                <div>18+ | Jogo Responsável</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="text-4xl">✈️</div>
+                    <div class="title-font text-3xl tracking-tighter">AVIATOR</div>
+                </div>
+                
+                <div class="text-center md:text-left text-sm text-zinc-500">
+                    <p>Promoção Placard - Aviator © 2026</p>
+                    <p class="mt-2">Jogue com responsabilidade. Apenas para maiores de 18 anos.
